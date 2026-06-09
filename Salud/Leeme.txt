@@ -1,0 +1,66 @@
+para entrar a la pagina:
+
+localhost/salud/index.html //---------------------------------------------------
+
+
+**Facade:// --------------------------------------------------------------------------
+
+Utiliza la clase systemfacade del archivo facade.php
+aqui se maneja toda la logica de consultas SQL tanto para los pacientes como para los doctores
+
+
+**Decorator:// --------------------------------------------------------------------------
+
+Utiliza el archivo decorator.php
+añade la funcion de rellenar un select en el apartado para registrar horarios trayendo unicamente los medicamentos recetados
+
+
+
+
+**Factory:// --------------------------------------------------------------------------
+
+Utiliza el archivo factory.php
+toma un arreglo de la base de datos y la retorna como un objeto de la clase de citas o de recetas
+
+
+
+
+
+Singletone:// --------------------------------------------------------------------------
+
+Utiliza el archivo session.php
+usa la clase sessionManager para crear una sola instancia de sesion, en este caso esos datos tambien se muestran en la barra de navegacion.
+
+
+
+
+
+
+**Observer:// --------------------------------------------------------------------------
+
+Utiliza el archivo observer.php
+crea un observador (Observer) y un observador (subject), cada que se crea una receta notifica al observador DBLoggerObserver que se encarga de
+insertar la receta en la base de datos
+
+
+
+
+**Mediator: // --------------------------------------------------------------------------
+
+Utiliza el archivo mediator.php
+define como interactuan las clases, en vez de que index llame directamente a el facade, pasa por el mediador quien controla la logica para las llamadas
+
+getDashboardData(): Llama a diferentes métodos del Facade y aplica el Decorator si el usuario es un Paciente.
+
+
+
+
+**MVP (Modelo Vista Presentador):// --------------------------------------------------------------------------
+
+Utiliza el archivo app.js
+
+toma la logica de los controladores y las añade a un app.factory llamado DashboardPresenter
+este se encarga de todas las operaciones y las guarda en el $scope (variable local de angular) y las delega a los controladores (los que antes tenian la logica) asi ellos solo  
+reciben la informacion que les da el presentador sin saber de donde vienen los datos.
+
+tambien se maneja la logica de los temporizadores para los medicamentos en la funcion setupAlarmTimers
